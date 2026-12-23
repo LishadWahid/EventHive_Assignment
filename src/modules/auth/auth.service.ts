@@ -12,11 +12,21 @@ const signup = async (payload: SignupInput) => {
       `INSERT INTO users (name, email, password, role)
        VALUES ($1, $2, $3, $4)
        RETURNING id, name, email, role, created_at, updated_at`,
-      [payload.name, payload.email.toLowerCase(), passwordHash, payload.role ?? "attendee"],
+      [
+        payload.name,
+        payload.email.toLowerCase(),
+        passwordHash,
+        payload.role ?? "attendee",
+      ],
     );
     return result.rows[0];
   } catch (error: unknown) {
-    if (typeof error === "object" && error !== null && "code" in error && error.code === "23505") {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "23505"
+    ) {
       throw new AppError(409, "Email already registered");
     }
     throw error;
@@ -29,18 +39,22 @@ const login = async (payload: LoginInput) => {
     [payload.email.toLowerCase()],
   );
   const user = result.rows[0] as
-    | { id: number; name: string; email: string; password: string; role: "attendee" | "organizer" }
+    | {
+        id: number;
+        name: string;
+        email: string;
+        password: string;
+        role: "attendee" | "organizer";
+      }
     | undefined;
 
   if (!user || !(await bcrypt.compare(payload.password, user.password))) {
     throw new AppError(401, "Invalid email or password");
   }
 
-  const token = jwt.sign(
-    { id: user.id, role: user.role },
-    config.jwtSecret,
-    { expiresIn: config.jwtExpiresIn as jwt.SignOptions["expiresIn"] },
-  );
+  const token = jwt.sign({ id: user.id, role: user.role }, config.jwtSecret, {
+    expiresIn: config.jwtExpiresIn as jwt.SignOptions["expiresIn"],
+  });
 
   return {
     token,
@@ -48,4 +62,7 @@ const login = async (payload: LoginInput) => {
   };
 };
 
-export const authService = { signup, login };
+export const authService = {
+  signup,
+  login,
+};
