@@ -34,7 +34,7 @@ Environment placeholders are in [`.env.example`](./.env.example).
 
 ## API
 
-Local URL: `http://localhost:5100` (or the configured `PORT`). Protected routes use `Authorization: Bearer <JWT_TOKEN>`.
+Local URL: `http://localhost:5000` with the example environment settings. Protected routes use `Authorization: Bearer <JWT_TOKEN>`.
 
 Success response: `{ "success": true, "message": "...", "data": {} }`
 
@@ -74,3 +74,5 @@ Live URL: https://eventhive-assignment.onrender.com
 ## Interview video
 
 Record answers to any two assignment questions (2–4 minutes each). Use Google Drive with “Anyone with the link” access or YouTube Unlisted.
+
+Video URL: **Add before submission.**
