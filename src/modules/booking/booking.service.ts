@@ -28,7 +28,7 @@ const create = async (attendeeId: number, eventId: number, tickets: number) => {
     );
     const booking = await client.query(
       `INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status)
-       VALUES ($1, $2, $3, ($4::numeric * $3::numeric), 'confirmed') RETURNING *`,
+       VALUES ($1, $2, $3, ($4::numeric * ($3::integer)::numeric), 'confirmed') RETURNING *`,
       [eventId, attendeeId, tickets, event.price],
     );
     await client.query("COMMIT");
