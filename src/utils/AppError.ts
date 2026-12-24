@@ -4,7 +4,7 @@ export class AppError extends Error {
     message: string,
     public errors?: Array<{ field: string; message: string }>,
   ) {
-    super(message)
+    super(message),
     this.name = "AppError";
-  }
-}
+  };
+};
