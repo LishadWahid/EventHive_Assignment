@@ -69,7 +69,7 @@ Validation errors may include `errors: [{ "field": "...", "message": "..." }]`.
 - Set `DATABASE_URL`, `JWT_SECRET`, and `JWT_EXPIRES_IN` in Render's environment settings. Render supplies `PORT`.
 - Do not upload `.env`.
 
-Live URL: **Add after deployment.**
+Live URL: https://eventhive-assignment.onrender.com
 
 ## Interview video
 
